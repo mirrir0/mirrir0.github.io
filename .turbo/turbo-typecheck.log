@@ -1,0 +1,8 @@
+
+> @anomalous/blog@ typecheck /Users/orchid/mirrir/anomalous/panels/blog
+> tsc --noEmit
+
+ano.manifest.ts(1,27): error TS2307: Cannot find module '@anomalous/sdk/manifest' or its corresponding type declarations.
+app/components/Dither.tsx(3,24): error TS7016: Could not find a declaration file for module 'three'. '/Users/orchid/mirrir/anomalous/node_modules/.pnpm/three@0.167.1/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  If the 'three' package actually exposes this module, consider sending a pull request to amend 'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/three'
+ ELIFECYCLE  Command failed with exit code 2.

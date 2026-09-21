@@ -1,0 +1,27 @@
+
+> @anomalous/blog@ build /Users/orchid/mirrir/anomalous/panels/blog
+> BLOG_PUBLIC=1 vite build
+
+vite v6.4.2 building for production...
+[blog-content-bake] Baking 0 posts...
+(node:80753) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+transforming...
+✓ 2025 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.87 kB │ gzip:   0.50 kB
+dist/assets/Quadrunde-Bj9CiWMy.ttf          46.28 kB
+dist/assets/Kapel-CQ3wV3qW.ttf              73.56 kB
+dist/assets/pdf.worker.min-qwK7q_zL.mjs  1,046.21 kB
+dist/assets/index-CmDSlOm1.css              85.66 kB │ gzip:  14.45 kB
+dist/assets/index-t1ti7pdY.js              139.17 kB │ gzip:  30.08 kB
+dist/assets/app-D78HFM5s.js                140.35 kB │ gzip:  38.56 kB
+dist/assets/index-B7UARNW5.js              384.50 kB │ gzip: 122.41 kB
+dist/assets/Dither-BKKywqV3.js             840.89 kB │ gzip: 226.90 kB
+✓ built in 4.29s
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

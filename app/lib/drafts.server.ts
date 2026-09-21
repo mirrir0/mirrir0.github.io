@@ -145,6 +145,25 @@ export async function publishDraft(slug: string): Promise<void> {
 }
 
 /**
+ * Renames a draft by moving its file to a new slug.
+ */
+export async function renameDraft(oldSlug: string, newSlug: string): Promise<void> {
+  const oldPath = path.join(DRAFTS_DIR, `${oldSlug}.md`);
+  const newPath = path.join(DRAFTS_DIR, `${newSlug}.md`);
+
+  // Ensure target doesn't already exist
+  try {
+    await fs.access(newPath);
+    throw new Error(`Draft "${newSlug}" already exists`);
+  } catch (err: any) {
+    if (err.code !== 'ENOENT') throw err;
+    // ENOENT is fine — target doesn't exist yet
+  }
+
+  await fs.rename(oldPath, newPath);
+}
+
+/**
  * Deletes a draft by removing its file from the drafts directory
  */
 export async function deleteDraft(slug: string): Promise<void> {

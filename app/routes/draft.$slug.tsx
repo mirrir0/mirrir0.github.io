@@ -1,7 +1,7 @@
 import { useEffect, useCallback, useState, useRef, useMemo } from "react";
 import { Link, useFetcher, useLoaderData } from "react-router";
 import type { LoaderFunctionArgs, ActionFunctionArgs, MetaFunction } from "react-router";
-import { getDraftBySlug, saveDraft, publishDraft, deleteDraft } from "~/lib/drafts.server";
+import { getDraftBySlug, saveDraft, publishDraft, deleteDraft, renameDraft } from "~/lib/drafts.server";
 import { redirect } from "react-router";
 import TiptapEditor from "~/components/editor/TiptapEditor";
 import FrontmatterEditor from "~/components/editor/FrontmatterEditor";
@@ -52,8 +52,18 @@ export async function action({ request, params }: ActionFunctionArgs) {
       .map((t) => t.trim())
       .filter(Boolean);
     const content = formData.get("content") as string;
+    const newSlug = formData.get("slug") as string;
 
-    await saveDraft(params.slug, { title, date, description, tags }, content);
+    const targetSlug = newSlug || params.slug;
+    if (newSlug && newSlug !== params.slug) {
+      await renameDraft(params.slug, newSlug);
+    }
+
+    await saveDraft(targetSlug, { title, date, description, tags }, content);
+
+    if (newSlug && newSlug !== params.slug) {
+      return redirect(`/draft/${newSlug}`);
+    }
     return { success: true };
   }
 
@@ -75,6 +85,7 @@ export default function DraftEditor() {
   const fetcher = useFetcher();
   const editorContext = useEditorContext();
 
+  const [slug, setSlug] = useState(draft.slug);
   const [frontmatter, setFrontmatter] = useState({
     title: draft.title,
     date: draft.date,
@@ -85,13 +96,14 @@ export default function DraftEditor() {
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const initialLoadRef = useRef(true);
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const contentRef = useRef({ frontmatter, content });
+  const contentRef = useRef({ frontmatter, content, slug });
   const prevFetcherStateRef = useRef(fetcher.state);
 
   // Track last saved content for dirty detection
   const lastSavedRef = useRef({
     frontmatter: { ...frontmatter },
     content: content,
+    slug: slug,
   });
 
   // Track if we're saving dirty content (vs no-op save)
@@ -105,20 +117,21 @@ export default function DraftEditor() {
       frontmatter.title !== last.frontmatter.title ||
       frontmatter.date !== last.frontmatter.date ||
       frontmatter.description !== last.frontmatter.description ||
-      JSON.stringify(frontmatter.tags) !== JSON.stringify(last.frontmatter.tags)
+      JSON.stringify(frontmatter.tags) !== JSON.stringify(last.frontmatter.tags) ||
+      slug !== last.slug
     );
-  }, [content, frontmatter]);
+  }, [content, frontmatter, slug]);
 
   // Keep refs updated
   useEffect(() => {
-    contentRef.current = { frontmatter, content };
-  }, [frontmatter, content]);
+    contentRef.current = { frontmatter, content, slug };
+  }, [frontmatter, content, slug]);
 
   const isSaving = fetcher.state !== "idle" && fetcher.formData?.get("intent") === "save";
   const isPublishing = fetcher.state !== "idle" && fetcher.formData?.get("intent") === "publish";
 
   const handleSave = useCallback(() => {
-    const { frontmatter: fm, content: c } = contentRef.current;
+    const { frontmatter: fm, content: c, slug: s } = contentRef.current;
 
     // Check if we're actually saving dirty content
     const last = lastSavedRef.current;
@@ -127,7 +140,8 @@ export default function DraftEditor() {
       fm.title !== last.frontmatter.title ||
       fm.date !== last.frontmatter.date ||
       fm.description !== last.frontmatter.description ||
-      JSON.stringify(fm.tags) !== JSON.stringify(last.frontmatter.tags);
+      JSON.stringify(fm.tags) !== JSON.stringify(last.frontmatter.tags) ||
+      s !== last.slug;
 
     if (!wasDirty) {
       return; // Don't save if nothing changed
@@ -143,6 +157,7 @@ export default function DraftEditor() {
         description: fm.description,
         tags: fm.tags.join(", "),
         content: c,
+        slug: s,
       },
       { method: "post" }
     );
@@ -259,6 +274,7 @@ export default function DraftEditor() {
         lastSavedRef.current = {
           frontmatter: { ...contentRef.current.frontmatter },
           content: contentRef.current.content,
+          slug: contentRef.current.slug,
         };
 
         setSaveStatus("saved");
@@ -277,6 +293,8 @@ export default function DraftEditor() {
           <FrontmatterEditor
             frontmatter={frontmatter}
             onChange={setFrontmatter}
+            slug={slug}
+            onSlugChange={setSlug}
           />
         </header>
 

@@ -40,7 +40,7 @@ export default function EditorToolbar({ editor, onOpenDocumentPicker }: EditorTo
     `p-1.5 rounded transition-colors ${
       isActive
         ? "text-[#34d399] bg-[rgba(52,211,153,0.16)]"
-        : "text-[var(--color-text-tertiary,oklch(0.5_0.005_90))] hover:text-[var(--color-text-primary,oklch(0.88_0.005_90))] hover:bg-[var(--color-background-secondary,oklch(0.205_0.005_60))]"
+        : "text-[var(--color-text-secondary,oklch(0.6_0.005_90))] hover:text-[var(--color-text-primary,oklch(0.88_0.005_90))] hover:bg-[var(--color-background-secondary,oklch(0.205_0.005_60))]"
     }`;
 
   const disabledClass = "opacity-40 cursor-not-allowed";

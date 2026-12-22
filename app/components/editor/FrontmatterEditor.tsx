@@ -78,7 +78,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
         onClick={() => setCollapsed((c) => !c)}
         title={collapsed ? "Show frontmatter" : "Hide frontmatter"}
         className="flex items-center gap-1.5 w-full text-left py-0.5"
-        style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+        style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
       >
         <ChevronRight
           className="w-3.5 h-3.5 shrink-0 transition-transform"
@@ -102,7 +102,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
         >
           title:
         </span>
@@ -120,7 +120,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
         >
           slug:
         </span>
@@ -128,18 +128,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
           type="text"
           value={slug}
           onChange={(e) => onSlugChange(e.target.value)}
-          className={`flex-1 w-full ${fieldClass} text-[var(--color-text-secondary,oklch(0.6_0.005_90))]`}
-        />
-      </div>
-
-      {/* Slug field */}
-      <div className="flex items-start py-0.5">
-        <span className="text-zinc-500 shrink-0">slug:</span>
-        <input
-          type="text"
-          value={slug}
-          onChange={(e) => onSlugChange(e.target.value)}
-          className="flex-1 bg-transparent text-zinc-300 focus:outline-none border-b border-transparent focus:border-emerald-400 ml-1 w-full"
+          className={`flex-1 w-full ${fieldClass}`}
         />
       </div>
 
@@ -147,7 +136,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-center py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
         >
           date:
         </span>
@@ -163,7 +152,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
         >
           description:
         </span>
@@ -181,7 +170,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
         >
           tags:
         </span>
@@ -192,7 +181,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
               className="px-1.5 py-0.5 text-xs inline-flex items-center gap-1"
               style={{
                 background: "var(--color-background-secondary, oklch(0.205 0.005 60))",
-                color: "var(--color-text-secondary, oklch(0.6 0.005 90))",
+                color: "var(--color-text-primary, oklch(0.88 0.005 90))",
                 borderRadius: "var(--border-radius-sm, 4px)",
               }}
             >
@@ -200,7 +189,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+                style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
                 className="hover:text-[var(--color-text-primary,oklch(0.88_0.005_90))]"
               >
                 <X className="w-3 h-3" />
@@ -215,7 +204,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
             onBlur={addTag}
             placeholder="+"
             className="bg-transparent w-8 focus:outline-none text-xs focus:w-20 transition-all"
-            style={{ color: "#34d399" }}
+            style={{ color: "var(--blog-editor-accent, #34d399)" }}
           />
         </div>
       </div>

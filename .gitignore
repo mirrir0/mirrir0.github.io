@@ -11,3 +11,6 @@
 src/content-data.ts
 /dist-mcp/
 /dist-host/
+
+# Cloudflare CLI build output
+/.cloudflare/

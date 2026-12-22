@@ -103,8 +103,8 @@ const SlashCommandList = forwardRef<SlashCommandListRef, SlashCommandListProps>(
                 className="flex items-center gap-3 w-full px-3 py-2 text-left transition-colors"
                 style={
                   isSelected
-                    ? { color: "#34d399", background: "rgba(52,211,153,0.16)" }
-                    : { color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }
+                    ? { color: "var(--blog-editor-accent, #34d399)", background: "rgba(52,211,153,0.16)" }
+                    : { color: "var(--color-text-primary, oklch(0.88 0.005 90))" }
                 }
                 onClick={() => command(item)}
                 onMouseEnter={() => setSelectedIndex(index)}
@@ -116,7 +116,7 @@ const SlashCommandList = forwardRef<SlashCommandListRef, SlashCommandListProps>(
                   <span className="text-sm font-medium">{item.title}</span>
                   <span
                     className="text-xs truncate"
-                    style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+                    style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
                   >
                     {item.description}
                   </span>

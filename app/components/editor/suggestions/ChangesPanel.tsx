@@ -36,7 +36,7 @@ export default function ChangesPanel({ pending, onAccept, onReject, onAcceptAll,
       >
         <span
           className="text-[10px] uppercase tracking-[0.04em]"
-          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-primary, oklch(0.88 0.005 90))" }}
         >
           {pending.length} proposed change{pending.length === 1 ? "" : "s"}
         </span>
@@ -60,7 +60,7 @@ export default function ChangesPanel({ pending, onAccept, onReject, onAcceptAll,
             <div className="flex items-center justify-between">
               <span
                 className="text-[10px] uppercase tracking-[0.04em]"
-                style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-tertiary, oklch(0.5 0.005 90))" }}
+                style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
               >
                 {changeKind(s)}
               </span>
@@ -70,7 +70,7 @@ export default function ChangesPanel({ pending, onAccept, onReject, onAcceptAll,
                   onClick={(e) => { e.stopPropagation(); onReject(s.id); }}
                   title="Reject"
                   className="p-1 hover:text-red-400 transition-colors"
-                  style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))", borderRadius: "var(--border-radius-sm, 4px)" }}
+                  style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))", borderRadius: "var(--border-radius-sm, 4px)" }}
                 >
                   <X size={14} />
                 </button>
@@ -79,7 +79,7 @@ export default function ChangesPanel({ pending, onAccept, onReject, onAcceptAll,
                   onClick={(e) => { e.stopPropagation(); onAccept(s.id); }}
                   title="Accept"
                   className="p-1 hover:text-emerald-400 transition-colors"
-                  style={{ color: "var(--color-text-tertiary, oklch(0.5 0.005 90))", borderRadius: "var(--border-radius-sm, 4px)" }}
+                  style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))", borderRadius: "var(--border-radius-sm, 4px)" }}
                 >
                   <Check size={14} />
                 </button>
@@ -97,7 +97,7 @@ export default function ChangesPanel({ pending, onAccept, onReject, onAcceptAll,
           type="button"
           onClick={onRejectAll}
           className="flex-1 h-7 text-xs hover:text-red-300 transition-colors"
-          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-secondary, oklch(0.6 0.005 90))", borderRadius: "var(--border-radius-sm, 4px)" }}
+          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-primary, oklch(0.88 0.005 90))", borderRadius: "var(--border-radius-sm, 4px)" }}
         >
           Reject all
         </button>
@@ -105,7 +105,7 @@ export default function ChangesPanel({ pending, onAccept, onReject, onAcceptAll,
           type="button"
           onClick={onAcceptAll}
           className="flex-1 h-7 text-xs hover:text-emerald-300 transition-colors"
-          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "#34d399", borderRadius: "var(--border-radius-sm, 4px)" }}
+          style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--blog-editor-accent, #34d399)", borderRadius: "var(--border-radius-sm, 4px)" }}
         >
           Accept all
         </button>

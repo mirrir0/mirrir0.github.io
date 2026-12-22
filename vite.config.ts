@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import { fileURLToPath } from "url";
 import { contentBakePlugin } from "./content-bake.ts";
+import { devApiPlugin, API_PORT } from "./dev-api.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -28,8 +29,30 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     react(),
     contentBakePlugin(),
+    devApiPlugin(),
   ],
   server: {
+    // /api/* lives in server.http.ts, not vite. devApiPlugin starts that
+    // process; this forwards to it so `pnpm run dev` is a single command.
+    // Under ano-server the panel talks to __ANO__.serveBase instead and never
+    // reaches this proxy.
+    proxy: {
+      "/api": {
+        target: `http://127.0.0.1:${API_PORT}`,
+        changeOrigin: true,
+        // /api/events is an open-ended SSE stream: no response timeout, and
+        // no buffering between the backend and the EventSource.
+        timeout: 0,
+        proxyTimeout: 0,
+        configure: (proxy) => {
+          proxy.on("proxyRes", (proxyRes) => {
+            if (proxyRes.headers["content-type"]?.includes("text/event-stream")) {
+              proxyRes.headers["cache-control"] = "no-cache, no-transform";
+            }
+          });
+        },
+      },
+    },
     watch: {
       // content/ is managed by the backend API (server.http.ts) — file writes
       // here are saves, not source changes. Watching them triggers full page

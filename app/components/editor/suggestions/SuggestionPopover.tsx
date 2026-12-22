@@ -62,7 +62,7 @@ export default function SuggestionPopover({ anchor, suggestion, onAccept, onReje
         title="Reject change"
         className="p-1 hover:text-red-400 transition-colors"
         style={{
-          color: "var(--color-text-tertiary, oklch(0.5 0.005 90))",
+          color: "var(--color-text-secondary, oklch(0.6 0.005 90))",
           borderRadius: "var(--border-radius-sm, 4px)",
         }}
       >
@@ -74,7 +74,7 @@ export default function SuggestionPopover({ anchor, suggestion, onAccept, onReje
         title="Accept change"
         className="p-1 hover:text-emerald-400 transition-colors"
         style={{
-          color: "var(--color-text-tertiary, oklch(0.5 0.005 90))",
+          color: "var(--color-text-secondary, oklch(0.6 0.005 90))",
           borderRadius: "var(--border-radius-sm, 4px)",
         }}
       >

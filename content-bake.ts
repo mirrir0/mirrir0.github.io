@@ -23,8 +23,15 @@ const POSTS_DIR = join(__dirname, "content", "posts");
 
 async function bakeContent(): Promise<string> {
   const { default: matter } = await import("gray-matter");
-  const { marked: marked_ } = await import("marked");
-  const marked = marked_ as unknown as { parse: (md: string) => Promise<string> };
+  const { Marked } = await import("marked");
+  const { createHighlighter, bundledLanguages } = await import("shiki");
+  const katex = (await import("katex")).default;
+  const { detectLanguage } = await import("./app/lib/shiki-detect.ts");
+  const {
+    normalizeShikiLanguage,
+    SHIKI_COMMON_LANGUAGES,
+    SHIKI_THEMES,
+  } = await import("./app/lib/shiki-config.ts");
 
   if (!existsSync(POSTS_DIR)) {
     console.warn(`[blog-content-bake] No posts directory at ${POSTS_DIR}`);
@@ -34,14 +41,151 @@ async function bakeContent(): Promise<string> {
   const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"));
   console.log(`[blog-content-bake] Baking ${files.length} posts...`);
 
+  const rawPosts = files.map((file) => {
+    const slug = file.replace(/\.md$/, "");
+    const raw = readFileSync(join(POSTS_DIR, file), "utf-8");
+    const { data, content } = matter(raw);
+    return { slug, data, content };
+  });
+
+  // Collect fence languages up front so the highlighter is initialized once
+  // with every language the published posts actually use (plus the common
+  // auto-detect candidates).
+  const fenceLangs = new Set<string>(SHIKI_COMMON_LANGUAGES);
+  for (const post of rawPosts) {
+    const re = /^ {0,3}(?:```|~~~)\s*([^\s`]+)/gm;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(post.content))) {
+      const lang = normalizeShikiLanguage(m[1]);
+      if (lang === "text" || lang in bundledLanguages) fenceLangs.add(lang);
+    }
+  }
+
+  const highlighter = await createHighlighter({
+    themes: [SHIKI_THEMES.light, SHIKI_THEMES.dark],
+    langs: [...fenceLangs],
+  });
+
+  const escapeHtml = (value: string) =>
+    value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  const tokenStyleAttr = (htmlStyle: Record<string, string>) => {
+    const parts: string[] = [];
+    for (const [key, value] of Object.entries(htmlStyle)) {
+      if (key === "color") parts.push(`--shiki-light:${value}`);
+      else parts.push(`${key}:${value}`);
+    }
+    return parts.join(";");
+  };
+
+  const renderInlineTokens = (code: string, lang: string) => {
+    const tokens = highlighter.codeToTokens(code, {
+      lang: lang as never,
+      themes: SHIKI_THEMES,
+    }).tokens;
+    return tokens
+      .map((line) =>
+        line
+          .map((token) => {
+            const style = tokenStyleAttr(
+              (token.htmlStyle ?? {}) as Record<string, string>,
+            );
+            const content = escapeHtml(token.content);
+            return style
+              ? `<span class="shiki-token" style="${style}">${content}</span>`
+              : content;
+          })
+          .join(""),
+      )
+      .join("\n");
+  };
+
+  const resolveBakeLang = (lang: string | null | undefined, code: string) => {
+    const requested = lang?.trim();
+    let resolved = requested
+      ? normalizeShikiLanguage(requested)
+      : detectLanguage(code);
+    if (!(resolved === "text" || resolved in bundledLanguages)) {
+      resolved = detectLanguage(code);
+    }
+    return resolved === "text" || resolved in bundledLanguages ? resolved : "text";
+  };
+
+  const blockMathExtension = {
+    name: "blockMath",
+    level: "block" as const,
+    start(src: string) {
+      const index = src.indexOf("$$");
+      return index < 0 ? undefined : index;
+    },
+    tokenizer(src: string) {
+      const match = /^[ \t]*\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/.exec(src);
+      if (!match) return undefined;
+      return {
+        type: "blockMath",
+        raw: match[0],
+        text: match[1].trim(),
+      };
+    },
+    renderer(token: { text: string }) {
+      return `<div class="math-block">${katex.renderToString(token.text, {
+        displayMode: true,
+        throwOnError: false,
+      })}</div>`;
+    },
+  };
+
+  const inlineMathExtension = {
+    name: "inlineMath",
+    level: "inline" as const,
+    start(src: string) {
+      const index = src.indexOf("$");
+      return index < 0 ? undefined : index;
+    },
+    tokenizer(src: string) {
+      const match = /^\$(?!\$)((?:\\.|[^$\\\n])+?)\$(?!\$)/.exec(src);
+      if (!match) return undefined;
+      return {
+        type: "inlineMath",
+        raw: match[0],
+        text: match[1].trim(),
+      };
+    },
+    renderer(token: { text: string }) {
+      return `<span class="math-inline">${katex.renderToString(token.text, {
+        displayMode: false,
+        throwOnError: false,
+      })}</span>`;
+    },
+  };
+
+  const marked = new Marked({
+    extensions: [blockMathExtension, inlineMathExtension],
+    renderer: {
+      code(token) {
+        const lang = resolveBakeLang(token.lang, token.text);
+        const html = highlighter.codeToHtml(token.text, {
+          lang,
+          themes: SHIKI_THEMES,
+          defaultColor: false,
+        });
+        return `<div class="code-block-shell">${html}</div>`;
+      },
+      codespan(token) {
+        const lang = resolveBakeLang(null, token.text);
+        return `<code class="shiki-inline">${renderInlineTokens(token.text, lang)}</code>`;
+      },
+    },
+  });
+
   const posts: Array<{
     slug: string; title: string; date: string; description: string; tags: string[]; content: string;
   }> = [];
 
-  for (const file of files) {
-    const slug = file.replace(/\.md$/, "");
-    const raw = readFileSync(join(POSTS_DIR, file), "utf-8");
-    const { data, content } = matter(raw);
+  for (const { slug, data, content } of rawPosts) {
     const html = await marked.parse(content);
 
     posts.push({

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "highlight.js/styles/github-dark.css";
+@import "katex/dist/katex.min.css";
 
 @custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
@@ -31,8 +31,8 @@
 
 html,
 body {
-  background-color: var(--color-background-primary, oklch(0.155 0.005 60));
-  color: var(--color-text-primary, oklch(0.88 0.005 90));
+  background-color: var(--color-background-primary, oklch(0.155 0 0));
+  color: var(--color-text-primary, oklch(0.88 0 0));
   color-scheme: light dark;
   transition: background-color 200ms ease, color 200ms ease;
 }
@@ -54,27 +54,27 @@ body {
      Mapping source: COLOR_MAP in mcpHostContext.ts, reversed native→standard. */
 
   /* Clean 1-to-1 mappings from COLOR_MAP */
-  --color-background:      var(--color-background-primary,   oklch(0.155 0.005 60));
-  --color-foreground:      var(--color-text-primary,         oklch(0.88 0.005 90));
-  --color-card:            var(--color-background-secondary, oklch(0.205 0.005 60));
-  --color-card-foreground: var(--color-text-primary,         oklch(0.88 0.005 90));
-  --color-popover:         var(--color-background-tertiary,  oklch(0.205 0.005 60));
-  --color-muted:           var(--color-background-ghost,     oklch(0.26 0.005 60));
-  --color-muted-foreground:var(--color-text-tertiary,        oklch(0.5 0.005 90));
-  --color-accent:          var(--color-background-info,      oklch(0.26 0.005 60));
-  --color-accent-foreground:var(--color-text-ghost,          oklch(0.88 0.005 90));
-  --color-primary:         var(--color-text-info,            oklch(0.88 0.005 90));
+  --color-background:      var(--color-background-primary,   oklch(0.155 0 0));
+  --color-foreground:      var(--color-text-primary,         oklch(0.88 0 0));
+  --color-card:            var(--color-background-secondary, oklch(0.205 0 0));
+  --color-card-foreground: var(--color-text-primary,         oklch(0.88 0 0));
+  --color-popover:         var(--color-background-tertiary,  oklch(0.205 0 0));
+  --color-muted:           var(--color-background-ghost,     oklch(0.26 0 0));
+  --color-muted-foreground:var(--color-text-tertiary,        oklch(0.5 0 0));
+  --color-accent:          var(--color-background-info,      oklch(0.26 0 0));
+  --color-accent-foreground:var(--color-text-ghost,          oklch(0.88 0 0));
+  --color-primary:         var(--color-text-info,            oklch(0.88 0 0));
   --color-destructive:     var(--color-background-danger,    oklch(0.704 0.191 22.216));
-  --color-border:          var(--color-border-primary,       oklch(0.26 0.005 60));
-  --color-input:           var(--color-border-secondary,     oklch(0.26 0.005 60));
+  --color-border:          var(--color-border-primary,       oklch(0.26 0 0));
+  --color-input:           var(--color-border-secondary,     oklch(0.26 0 0));
   --color-ring:            var(--color-ring-primary,         oklch(0.556 0 0));
 
   /* No standard counterpart — best-fit standard var + literal fallback.
      HUMAN REVIEW: these tokens lack a 1-to-1 COLOR_MAP entry. */
-  --color-popover-foreground:   var(--color-text-primary,         oklch(0.88 0.005 90));
-  --color-primary-foreground:   var(--color-background-primary,   oklch(0.155 0.005 60));
-  --color-secondary:            var(--color-background-secondary, oklch(0.205 0.005 60));
-  --color-secondary-foreground: var(--color-text-primary,         oklch(0.88 0.005 90));
+  --color-popover-foreground:   var(--color-text-primary,         oklch(0.88 0 0));
+  --color-primary-foreground:   var(--color-background-primary,   oklch(0.155 0 0));
+  --color-secondary:            var(--color-background-secondary, oklch(0.205 0 0));
+  --color-secondary-foreground: var(--color-text-primary,         oklch(0.88 0 0));
 
   /* Chart colors — no standard counterpart; fixed data-viz palette (dark values). */
   --color-chart-1: oklch(0.488 0.243 264.376);
@@ -84,13 +84,13 @@ body {
   --color-chart-5: oklch(0.645 0.246 16.439);
 
   /* Sidebar tokens — no standard counterpart; best-fit + literal fallback. */
-  --color-sidebar:                    var(--color-background-secondary, oklch(0.205 0.005 60));
-  --color-sidebar-foreground:         var(--color-text-primary,         oklch(0.88 0.005 90));
+  --color-sidebar:                    var(--color-background-secondary, oklch(0.205 0 0));
+  --color-sidebar-foreground:         var(--color-text-primary,         oklch(0.88 0 0));
   --color-sidebar-primary:            var(--color-text-info,            oklch(0.488 0.243 264.376));
-  --color-sidebar-primary-foreground: var(--color-text-primary,         oklch(0.88 0.005 90));
-  --color-sidebar-accent:             var(--color-background-ghost,     oklch(0.26 0.005 60));
-  --color-sidebar-accent-foreground:  var(--color-text-primary,         oklch(0.88 0.005 90));
-  --color-sidebar-border:             var(--color-border-primary,       oklch(0.26 0.005 60));
+  --color-sidebar-primary-foreground: var(--color-text-primary,         oklch(0.88 0 0));
+  --color-sidebar-accent:             var(--color-background-ghost,     oklch(0.26 0 0));
+  --color-sidebar-accent-foreground:  var(--color-text-primary,         oklch(0.88 0 0));
+  --color-sidebar-border:             var(--color-border-primary,       oklch(0.26 0 0));
   --color-sidebar-ring:               var(--color-ring-primary,         oklch(0.556 0 0));
 }
 
@@ -191,7 +191,56 @@ body {
   @apply bg-yellow-300/50 text-background rounded px-0.5;
 }
 
-/* Shiki syntax highlighting */
+/* Shiki syntax highlighting — dual light/dark themes driven by CSS vars.
+   Shiki emits --shiki-light* / --shiki-dark* custom properties on the <pre>
+   and on each token span; these rules switch them with the document theme. */
+.shiki,
+.shiki-block {
+  background-color: var(--shiki-light-bg, #ffffff) !important;
+  color: var(--shiki-light, #1f2328) !important;
+}
+
+.shiki span,
+.shiki-token {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, inherit);
+}
+
+html.dark .shiki,
+html.dark .shiki-block,
+html[data-theme="dark"] .shiki,
+html[data-theme="dark"] .shiki-block {
+  background-color: var(--shiki-dark-bg, #000000) !important;
+  color: var(--shiki-dark, #dbd7ca) !important;
+}
+
+html.dark .shiki span,
+html.dark .shiki-token,
+html[data-theme="dark"] .shiki span,
+html[data-theme="dark"] .shiki-token {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, inherit);
+}
+
+/* Explicit light host theme wins if both signals are present. */
+html[data-theme="light"] .shiki,
+html[data-theme="light"] .shiki-block {
+  background-color: var(--shiki-light-bg, #ffffff) !important;
+  color: var(--shiki-light, #1f2328) !important;
+}
+
+html[data-theme="light"] .shiki span,
+html[data-theme="light"] .shiki-token {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, inherit);
+}
+
 .prose pre:not(.shiki) {
   @apply !bg-transparent !p-0 !border-0;
 }
@@ -200,17 +249,160 @@ body {
   @apply !bg-transparent !p-0;
 }
 
-/* Shiki generates its own pre with inline styles for background */
 .prose pre.shiki {
-  @apply p-4 rounded-lg overflow-x-auto !border !border-border;
+  @apply p-4 overflow-x-auto !border !border-border;
+  border-radius: 0;
   font-family: var(--font-mono);
-  background-color: #0d1117 !important;
+}
+
+/* Hard-edged code blocks with a textured drop shadow to the bottom right.
+   The shell wraps both published Shiki blocks and the editor NodeView. */
+.code-block-shell {
+  position: relative;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+
+.code-block-shell > pre,
+.code-block-shell > pre.shiki,
+.code-block-shell > pre.shiki-block {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  border-radius: 0 !important;
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0)) !important;
+  white-space: pre;
+}
+
+.code-block-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(5px, 5px);
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0));
+  background-color: var(--color-background-secondary, oklch(0.205 0 0));
+  background-image:
+    radial-gradient(var(--color-text-tertiary, oklch(0.5 0 0)) 0.65px, transparent 0.65px),
+    radial-gradient(var(--color-text-tertiary, oklch(0.5 0 0)) 0.65px, transparent 0.65px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  opacity: 0.55;
+}
+
+.prose .code-block-shell {
+  margin-top: 1.25em;
+  margin-bottom: 1.5em;
+}
+
+/* Editor code block language dropdown — dimmed until hovered/focused. */
+.shiki-language-select {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.5rem;
+  z-index: 3;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0.15rem 1.15rem 0.15rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 8px) 55%, calc(100% - 5px) 55%;
+  background-size: 3px 3px, 3px 3px;
+  background-repeat: no-repeat;
+  color: var(--color-text-secondary, oklch(0.6 0 0));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  opacity: 0.38;
+  transition: opacity 120ms ease, color 120ms ease, border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.code-block-shell:hover .shiki-language-select {
+  opacity: 0.65;
+}
+
+.shiki-language-select:hover,
+.shiki-language-select:focus-visible {
+  opacity: 1;
+  color: var(--color-text-primary, oklch(0.88 0 0));
+  border-color: var(--color-border-primary, oklch(0.26 0 0));
+  background-color: var(--color-background-primary, oklch(0.155 0 0));
+  outline: none;
+}
+
+.shiki-language-select option {
+  background-color: var(--color-background-primary, oklch(0.155 0 0));
+  color: var(--color-text-primary, oklch(0.88 0 0));
 }
 
 /* Ensure code inside shiki blocks doesn't have extra styling */
 .prose .shiki code {
   @apply !bg-transparent !p-0 text-inherit;
   font-family: inherit;
+}
+
+/* Inline code spans highlighted with Shiki auto-detection. */
+.prose code.shiki-inline {
+  color: var(--shiki-light, #1f2328) !important;
+  background-color: var(--color-background-secondary, oklch(0.205 0 0)) !important;
+  font-family: var(--font-mono);
+}
+
+html.dark .prose code.shiki-inline,
+html[data-theme="dark"] .prose code.shiki-inline {
+  color: var(--shiki-dark, #dbd7ca) !important;
+}
+
+html[data-theme="light"] .prose code.shiki-inline {
+  color: var(--shiki-light, #1f2328) !important;
+}
+
+.prose code.shiki-inline .shiki-token {
+  background: transparent;
+}
+
+/* KaTeX math nodes (editor + published) */
+.math-block,
+.tiptap-mathematics-render[data-type="block-math"] {
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.math-block .katex-display,
+.tiptap-mathematics-render[data-type="block-math"] .katex-display {
+  margin: 0;
+}
+
+.tiptap-mathematics-render[data-type="inline-math"] {
+  display: inline-block;
+  padding: 0 0.1em;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.tiptap-mathematics-render[data-type="inline-math"]:hover,
+.tiptap-mathematics-render[data-type="block-math"]:hover {
+  background-color: var(--color-background-secondary, oklch(0.205 0 0));
+}
+
+.tiptap-mathematics-render[data-type="block-math"] {
+  padding: 0.5rem;
+  border: 1px dashed var(--color-border-primary, oklch(0.26 0 0));
+  cursor: pointer;
+}
+
+.block-math-error,
+.inline-math-error {
+  color: var(--color-destructive, oklch(0.704 0.191 22.216));
+  font-family: var(--font-mono);
 }
 
 /* Code block wrapper for copy button */
@@ -267,24 +459,24 @@ html:not(.dark) .blog-editor,
      Non-color rules (spacing, sizing) remain from the plugin defaults.
      Body copy uses the primary text color (white in dark mode) so the working
      document stays as legible as the published post. */
-  --tw-prose-body:         var(--color-text-primary,     oklch(0.88 0.005 90));
-  --tw-prose-headings:     var(--color-text-primary,     oklch(0.88 0.005 90));
-  --tw-prose-lead:         var(--color-text-primary,     oklch(0.88 0.005 90));
+  --tw-prose-body:         var(--color-text-primary,     oklch(0.88 0 0));
+  --tw-prose-headings:     var(--color-text-primary,     oklch(0.88 0 0));
+  --tw-prose-lead:         var(--color-text-primary,     oklch(0.88 0 0));
   --tw-prose-links:        var(--blog-editor-accent);
-  --tw-prose-bold:         var(--color-text-primary,     oklch(0.88 0.005 90));
-  --tw-prose-counters:     var(--color-text-secondary,   oklch(0.6 0.005 90));
-  --tw-prose-bullets:      var(--color-text-secondary,   oklch(0.6 0.005 90));
-  --tw-prose-hr:           var(--color-border-primary,   oklch(0.26 0.005 60));
-  --tw-prose-quotes:       var(--color-text-primary,     oklch(0.88 0.005 90));
-  --tw-prose-quote-borders:var(--color-border-primary,   oklch(0.26 0.005 60));
-  --tw-prose-captions:     var(--color-text-secondary,   oklch(0.6 0.005 90));
-  --tw-prose-kbd:          var(--color-text-primary,     oklch(0.88 0.005 90));
-  --tw-prose-kbd-shadows:  oklch(0.88 0.005 90 / 10%);
+  --tw-prose-bold:         var(--color-text-primary,     oklch(0.88 0 0));
+  --tw-prose-counters:     var(--color-text-secondary,   oklch(0.6 0 0));
+  --tw-prose-bullets:      var(--color-text-secondary,   oklch(0.6 0 0));
+  --tw-prose-hr:           var(--color-border-primary,   oklch(0.26 0 0));
+  --tw-prose-quotes:       var(--color-text-primary,     oklch(0.88 0 0));
+  --tw-prose-quote-borders:var(--color-border-primary,   oklch(0.26 0 0));
+  --tw-prose-captions:     var(--color-text-secondary,   oklch(0.6 0 0));
+  --tw-prose-kbd:          var(--color-text-primary,     oklch(0.88 0 0));
+  --tw-prose-kbd-shadows:  oklch(0.88 0 0 / 10%);
   --tw-prose-code:         var(--blog-editor-accent);
-  --tw-prose-pre-code:     var(--color-text-primary,     oklch(0.88 0.005 90));
-  --tw-prose-pre-bg:       var(--color-background-secondary, oklch(0.205 0.005 60));
-  --tw-prose-th-borders:   var(--color-border-primary,   oklch(0.26 0.005 60));
-  --tw-prose-td-borders:   var(--color-border-secondary, oklch(0.26 0.005 60));
+  --tw-prose-pre-code:     var(--color-text-primary,     oklch(0.88 0 0));
+  --tw-prose-pre-bg:       var(--color-background-secondary, oklch(0.205 0 0));
+  --tw-prose-th-borders:   var(--color-border-primary,   oklch(0.26 0 0));
+  --tw-prose-td-borders:   var(--color-border-secondary, oklch(0.26 0 0));
 
   /* Heading font: mono, normal weight, sized via host typography vars */
   font-family: var(--font-sans, inherit);
@@ -327,30 +519,38 @@ html:not(.dark) .blog-editor,
   text-decoration: underline;
 }
 
-/* Inline code: accent on secondary bg, strip prose tick marks */
+/* Inline code: secondary bg, strip prose tick marks; Shiki tokens supply color */
 .blog-editor.prose :where(code):not(pre code) {
-  color: var(--blog-editor-accent);
-  background-color: var(--color-background-secondary, oklch(0.205 0.005 60));
+  color: var(--shiki-light, #1f2328);
+  background-color: var(--color-background-secondary, oklch(0.205 0 0));
   padding: 0.125rem 0.375rem;
   border-radius: var(--border-radius-sm, 4px);
+}
+
+html.dark .blog-editor.prose :where(code):not(pre code),
+html[data-theme="dark"] .blog-editor.prose :where(code):not(pre code) {
+  color: var(--shiki-dark, #dbd7ca);
+}
+
+html[data-theme="light"] .blog-editor.prose :where(code):not(pre code) {
+  color: var(--shiki-light, #1f2328);
 }
 .blog-editor.prose :where(code):not(pre code)::before,
 .blog-editor.prose :where(code):not(pre code)::after {
   content: none;
 }
 
-/* Pre blocks: secondary bg + border */
+/* Pre blocks: border (background/color come from the Shiki theme rules) */
 .blog-editor.prose pre {
-  background-color: var(--color-background-secondary, oklch(0.205 0.005 60));
-  border: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0));
   overflow-x: auto;
 }
 
 /* ProseMirror surface — scoped under .blog-editor */
 .blog-editor .ProseMirror {
   min-height: 16rem;
-  background: var(--color-background-primary, oklch(0.155 0.005 60));
-  color: var(--color-text-primary, oklch(0.88 0.005 90));
+  background: var(--color-background-primary, oklch(0.155 0 0));
+  color: var(--color-text-primary, oklch(0.88 0 0));
   padding: 0.75rem 0;
   outline: none;
 }
@@ -361,7 +561,7 @@ html:not(.dark) .blog-editor,
 
 /* Placeholder text */
 .blog-editor .ProseMirror p.is-editor-empty:first-child::before {
-  color: var(--color-text-tertiary, oklch(0.5 0.005 90));
+  color: var(--color-text-tertiary, oklch(0.5 0 0));
   float: left;
   height: 0;
   pointer-events: none;
@@ -369,7 +569,7 @@ html:not(.dark) .blog-editor,
 }
 
 .blog-editor .ProseMirror .is-empty::before {
-  color: var(--color-text-tertiary, oklch(0.5 0.005 90));
+  color: var(--color-text-tertiary, oklch(0.5 0 0));
   content: attr(data-placeholder);
   float: left;
   height: 0;
@@ -381,16 +581,38 @@ html:not(.dark) .blog-editor,
   background-color: rgba(52, 211, 153, 0.3);
 }
 
-/* Editor code blocks with hljs syntax highlighting */
-.blog-editor .ProseMirror pre.hljs {
-  border-radius: var(--border-radius-md, 5px);
+/* Editor code blocks with Shiki syntax highlighting */
+.blog-editor .ProseMirror pre.shiki-block {
+  border-radius: 0;
   overflow-x: auto;
-  border: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
-  background-color: #0d1117 !important;
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0));
+  background-color: var(--shiki-light-bg, #ffffff) !important;
+  color: var(--shiki-light, #1f2328) !important;
   padding: 1rem !important;
 }
 
-/* Reset code inside hljs pre blocks */
+.blog-editor.prose .code-block-shell {
+  margin-top: 0.75em;
+  margin-bottom: 0.9em;
+}
+
+.blog-editor .ProseMirror pre.shiki-block > code {
+  display: block;
+  white-space: pre;
+}
+
+html.dark .blog-editor .ProseMirror pre.shiki-block,
+html[data-theme="dark"] .blog-editor .ProseMirror pre.shiki-block {
+  background-color: var(--shiki-dark-bg, #000000) !important;
+  color: var(--shiki-dark, #dbd7ca) !important;
+}
+
+html[data-theme="light"] .blog-editor .ProseMirror pre.shiki-block {
+  background-color: var(--shiki-light-bg, #ffffff) !important;
+  color: var(--shiki-light, #1f2328) !important;
+}
+
+/* Reset code inside shiki pre blocks */
 .blog-editor .ProseMirror pre code {
   background: transparent !important;
   padding: 0 !important;
@@ -399,15 +621,19 @@ html:not(.dark) .blog-editor,
 
 /* Inline code in ProseMirror (not inside pre) */
 .blog-editor .ProseMirror code:not(pre code) {
-  color: var(--blog-editor-accent);
-  background-color: var(--color-background-secondary, oklch(0.205 0.005 60));
+  color: var(--shiki-light, #1f2328);
+  background-color: var(--color-background-secondary, oklch(0.205 0 0));
   padding: 0.125rem 0.375rem;
   border-radius: var(--border-radius-sm, 4px);
 }
 
-/* Code block text stays light on the fixed dark hljs surface regardless of theme */
-.blog-editor .ProseMirror pre.hljs {
-  color: #e6edf3;
+html.dark .blog-editor .ProseMirror code:not(pre code),
+html[data-theme="dark"] .blog-editor .ProseMirror code:not(pre code) {
+  color: var(--shiki-dark, #dbd7ca);
+}
+
+html[data-theme="light"] .blog-editor .ProseMirror code:not(pre code) {
+  color: var(--shiki-light, #1f2328);
 }
 
 /* Fade out animation for save notification */

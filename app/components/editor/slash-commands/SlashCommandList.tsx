@@ -80,8 +80,8 @@ const SlashCommandList = forwardRef<SlashCommandListRef, SlashCommandListProps>(
       <div
         className="overflow-hidden"
         style={{
-          background: "var(--color-background-secondary, oklch(0.205 0.005 60))",
-          border: "1px solid var(--color-border-primary, oklch(0.26 0.005 60))",
+          background: "var(--color-background-secondary, oklch(0.205 0 0))",
+          border: "1px solid var(--color-border-primary, oklch(0.26 0 0))",
           borderRadius: "var(--border-radius-md, 5px)",
         }}
       >
@@ -89,7 +89,7 @@ const SlashCommandList = forwardRef<SlashCommandListRef, SlashCommandListProps>(
           ref={containerRef}
           onWheel={handleWheel}
           className="max-h-80 overflow-y-auto overscroll-contain [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full"
-          style={{ scrollbarColor: "var(--color-border-primary, oklch(0.26 0.005 60)) transparent" }}
+          style={{ scrollbarColor: "var(--color-border-primary, oklch(0.26 0 0)) transparent" }}
         >
           {items.map((item, index) => {
             const Icon = item.icon;
@@ -104,7 +104,7 @@ const SlashCommandList = forwardRef<SlashCommandListRef, SlashCommandListProps>(
                 style={
                   isSelected
                     ? { color: "var(--blog-editor-accent, #34d399)", background: "rgba(52,211,153,0.16)" }
-                    : { color: "var(--color-text-primary, oklch(0.88 0.005 90))" }
+                    : { color: "var(--color-text-primary, oklch(0.88 0 0))" }
                 }
                 onClick={() => command(item)}
                 onMouseEnter={() => setSelectedIndex(index)}
@@ -116,7 +116,7 @@ const SlashCommandList = forwardRef<SlashCommandListRef, SlashCommandListProps>(
                   <span className="text-sm font-medium">{item.title}</span>
                   <span
                     className="text-xs truncate"
-                    style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+                    style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
                   >
                     {item.description}
                   </span>

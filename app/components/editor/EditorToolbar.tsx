@@ -19,6 +19,8 @@ import {
   Undo,
   Redo,
   FileText,
+  Sigma,
+  SquareSigma,
 } from "lucide-react";
 import { LinkDialog } from "./LinkDialog";
 import { ImageDialog } from "./ImageDialog";
@@ -26,9 +28,10 @@ import { ImageDialog } from "./ImageDialog";
 interface EditorToolbarProps {
   editor: Editor | null;
   onOpenDocumentPicker?: () => void;
+  onInsertMath?: (mode: "inline" | "block") => void;
 }
 
-export default function EditorToolbar({ editor, onOpenDocumentPicker }: EditorToolbarProps) {
+export default function EditorToolbar({ editor, onOpenDocumentPicker, onInsertMath }: EditorToolbarProps) {
   if (!editor) {
     return null;
   }
@@ -156,6 +159,22 @@ export default function EditorToolbar({ editor, onOpenDocumentPicker }: EditorTo
         title="Code Block"
       >
         <CodeSquare size={iconSize} />
+      </button>
+      <button
+        type="button"
+        onClick={() => onInsertMath?.("inline")}
+        className={buttonClass()}
+        title="Inline Math"
+      >
+        <Sigma size={iconSize} />
+      </button>
+      <button
+        type="button"
+        onClick={() => onInsertMath?.("block")}
+        className={buttonClass()}
+        title="Block Math"
+      >
+        <SquareSigma size={iconSize} />
       </button>
       <button
         type="button"

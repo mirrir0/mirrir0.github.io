@@ -76,15 +76,15 @@ html, body { margin: 0; overflow: hidden; }
   display: flex; flex-direction: column;
   height: 100dvh; overflow: hidden;
   box-sizing: border-box;
-  background: var(--color-background-primary, oklch(0.155 0.005 60));
-  color: var(--color-text-primary, oklch(0.88 0.005 90));
+  background: var(--color-background-primary, oklch(0.155 0 0));
+  color: var(--color-text-primary, oklch(0.88 0 0));
   font-family: var(--font-sans, system-ui, sans-serif);
 }
 .blog-mcp-header-bar {
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 12px; flex-shrink: 0;
-  border-bottom: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
-  background: var(--color-background-primary, oklch(0.155 0.005 60));
+  border-bottom: 1px solid var(--color-border-primary, oklch(0.26 0 0));
+  background: var(--color-background-primary, oklch(0.155 0 0));
 }
 .blog-mcp-logo {
   font-family: "Kapel", sans-serif;
@@ -93,7 +93,7 @@ html, body { margin: 0; overflow: hidden; }
 }
 .blog-mcp-subtitle {
   font-family: var(--font-mono, monospace);
-  font-size: 10px; color: var(--color-text-secondary, oklch(0.6 0.005 90));
+  font-size: 10px; color: var(--color-text-secondary, oklch(0.6 0 0));
 }
 .blog-mcp-main {
   flex: 1 1 auto; min-height: 0; overflow-y: auto;
@@ -102,7 +102,7 @@ html, body { margin: 0; overflow: hidden; }
 .blog-mcp-main.max-height-list { max-height: 480px; }
 
 .blog-mcp-card {
-  border: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0));
   border-radius: var(--border-radius-md, 5px); padding: 12px;
 }
 .blog-mcp-card-header {
@@ -112,37 +112,37 @@ html, body { margin: 0; overflow: hidden; }
   font-family: var(--font-mono, monospace);
   font-size: var(--font-heading-xs-size, 12px);
   font-weight: var(--font-weight-semibold, 600);
-  margin: 0 0 6px 0; color: var(--color-text-primary, oklch(0.88 0.005 90));
+  margin: 0 0 6px 0; color: var(--color-text-primary, oklch(0.88 0 0));
 }
 
 .blog-mcp-row {
   display: flex; align-items: baseline; gap: 8px;
   padding: 5px 0; font-size: var(--font-text-sm-size, 12px);
-  border-bottom: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
+  border-bottom: 1px solid var(--color-border-primary, oklch(0.26 0 0));
   cursor: pointer; transition: background 0.1s;
 }
-.blog-mcp-row:hover { background: var(--color-background-secondary, oklch(0.205 0.005 60)); }
+.blog-mcp-row:hover { background: var(--color-background-secondary, oklch(0.205 0 0)); }
 .blog-mcp-row:last-child { border-bottom: none; }
 
 .blog-mcp-pre {
-  background: var(--color-background-secondary, oklch(0.205 0.005 60));
+  background: var(--color-background-secondary, oklch(0.205 0 0));
   padding: 8px; border-radius: var(--border-radius-sm, 4px);
   overflow-x: auto; font-family: var(--font-mono, monospace);
   font-size: var(--font-text-sm-size, 11px); white-space: pre-wrap;
   max-height: 260px; overflow-y: auto; margin-top: 6px;
 }
 
-.blog-mcp-meta { font-size: 10px; color: var(--color-text-secondary, oklch(0.6 0.005 90)); }
+.blog-mcp-meta { font-size: 10px; color: var(--color-text-secondary, oklch(0.6 0 0)); }
 .blog-mcp-view-more {
-  text-align: center; font-size: 10px; color: var(--color-text-secondary, oklch(0.6 0.005 90));
+  text-align: center; font-size: 10px; color: var(--color-text-secondary, oklch(0.6 0 0));
   padding: 6px 0 2px;
 }
 
 .blog-mcp-btn {
   padding: 3px 10px; font-size: 10px; cursor: pointer;
-  background: var(--color-background-secondary, oklch(0.205 0.005 60));
-  color: var(--color-text-primary, oklch(0.88 0.005 90));
-  border: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
+  background: var(--color-background-secondary, oklch(0.205 0 0));
+  color: var(--color-text-primary, oklch(0.88 0 0));
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0));
   border-radius: var(--border-radius-sm, 4px);
   font-family: var(--font-sans, system-ui, sans-serif);
 }
@@ -151,11 +151,11 @@ html, body { margin: 0; overflow: hidden; }
 .blog-mcp-btn-icon {
   display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; padding: 0; cursor: pointer;
-  background: transparent; color: var(--color-text-secondary, oklch(0.6 0.005 90));
-  border: 1px solid var(--color-border-primary, oklch(0.26 0.005 60));
+  background: transparent; color: var(--color-text-secondary, oklch(0.6 0 0));
+  border: 1px solid var(--color-border-primary, oklch(0.26 0 0));
   border-radius: var(--border-radius-sm, 4px);
 }
-.blog-mcp-btn-icon:hover { color: var(--color-text-primary, oklch(0.88 0.005 90)); }
+.blog-mcp-btn-icon:hover { color: var(--color-text-primary, oklch(0.88 0 0)); }
 .blog-mcp-btn-icon svg { width: 12px; height: 12px; }
 
 .blog-mcp-badge {
@@ -171,21 +171,21 @@ html, body { margin: 0; overflow: hidden; }
 .blog-mcp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .blog-mcp-tag {
   font-family: var(--font-mono, monospace); font-size: 9px; padding: 1px 6px;
-  background: var(--color-background-secondary, oklch(0.205 0.005 60));
-  color: var(--color-text-secondary, oklch(0.6 0.005 90));
+  background: var(--color-background-secondary, oklch(0.205 0 0));
+  color: var(--color-text-secondary, oklch(0.6 0 0));
   border-radius: var(--border-radius-sm, 4px);
 }
 
 @keyframes blog-mcp-spin { to { transform: rotate(360deg); } }
 .blog-mcp-spinner {
   width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
-  border: 1.5px solid var(--color-border-primary, oklch(0.26 0.005 60));
+  border: 1.5px solid var(--color-border-primary, oklch(0.26 0 0));
   border-top-color: #FF6700;
   animation: blog-mcp-spin 0.8s linear infinite;
 }
 .blog-mcp-loading {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 20px; color: var(--color-text-secondary, oklch(0.6 0.005 90));
+  padding: 20px; color: var(--color-text-secondary, oklch(0.6 0 0));
   font-size: var(--font-text-sm-size, 12px);
 }
 
@@ -596,8 +596,8 @@ function DraftMcpEditor({ slug, app, onBack, displayMode, incoming }: {
       {/* Frontmatter */}
       <div style={{
         flexShrink: 0,
-        padding: "8px 12px", borderBottom: "1px solid var(--color-border-primary, oklch(0.26 0.005 60))",
-        background: "var(--color-background-primary, oklch(0.155 0.005 60))",
+        padding: "8px 12px", borderBottom: "1px solid var(--color-border-primary, oklch(0.26 0 0))",
+        background: "var(--color-background-primary, oklch(0.155 0 0))",
       }}>
         <Suspense fallback={null}>
           <FrontmatterEditor

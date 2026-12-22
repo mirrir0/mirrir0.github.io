@@ -23,14 +23,14 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 // McpUiStyles requires all 76 keys present (values may be undefined).
 // We supply only the meaningful subset and cast — the bridge sends only what's set.
 const DARK_VARS = {
-  "--color-background-primary":   "oklch(0.155 0.005 60)",
-  "--color-background-secondary": "oklch(0.205 0.005 60)",
-  "--color-background-tertiary":  "oklch(0.205 0.005 60)",
-  "--color-text-primary":         "oklch(0.88 0.005 90)",
-  "--color-text-secondary":       "oklch(0.6 0.005 90)",
-  "--color-text-tertiary":        "oklch(0.5 0.005 90)",
-  "--color-border-primary":       "oklch(0.26 0.005 60)",
-  "--color-border-secondary":     "oklch(0.26 0.005 60)",
+  "--color-background-primary":   "oklch(0.155 0 0)",
+  "--color-background-secondary": "oklch(0.205 0 0)",
+  "--color-background-tertiary":  "oklch(0.205 0 0)",
+  "--color-text-primary":         "oklch(0.88 0 0)",
+  "--color-text-secondary":       "oklch(0.6 0 0)",
+  "--color-text-tertiary":        "oklch(0.5 0 0)",
+  "--color-border-primary":       "oklch(0.26 0 0)",
+  "--color-border-secondary":     "oklch(0.26 0 0)",
   "--color-ring-primary":         "#34d399",
   "--font-sans":                  '"Fira Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   "--font-mono":                  '"Geist Mono", "JetBrains Mono", ui-monospace, monospace',

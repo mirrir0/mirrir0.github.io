@@ -10,6 +10,8 @@ import {
   Image,
   FileText,
   Upload,
+  Sigma,
+  SquareSigma,
 } from "lucide-react";
 import type { SlashCommandItem } from "./types";
 
@@ -68,6 +70,28 @@ export const slashCommands: SlashCommandItem[] = [
     icon: Code,
     command: ({ editor, range }) => {
       editor.chain().focus().deleteRange(range).toggleCodeBlock().run();
+    },
+  },
+  {
+    title: "Inline Math",
+    description: "Insert inline LaTeX math",
+    icon: Sigma,
+    command: ({ editor, range }) => {
+      editor.chain().focus().deleteRange(range).run();
+      window.dispatchEvent(
+        new CustomEvent("editor:open-math-dialog", { detail: { mode: "inline" } })
+      );
+    },
+  },
+  {
+    title: "Block Math",
+    description: "Insert a display LaTeX math block",
+    icon: SquareSigma,
+    command: ({ editor, range }) => {
+      editor.chain().focus().deleteRange(range).run();
+      window.dispatchEvent(
+        new CustomEvent("editor:open-math-dialog", { detail: { mode: "block" } })
+      );
     },
   },
   {

@@ -78,7 +78,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
         onClick={() => setCollapsed((c) => !c)}
         title={collapsed ? "Show frontmatter" : "Hide frontmatter"}
         className="flex items-center gap-1.5 w-full text-left py-0.5"
-        style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+        style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
       >
         <ChevronRight
           className="w-3.5 h-3.5 shrink-0 transition-transform"
@@ -87,7 +87,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
         {collapsed ? (
           <span
             className="truncate"
-            style={{ color: "var(--color-text-primary, oklch(0.88 0.005 90))" }}
+            style={{ color: "var(--color-text-primary, oklch(0.88 0 0))" }}
           >
             {frontmatter.title || "untitled"}
           </span>
@@ -102,7 +102,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
         >
           title:
         </span>
@@ -120,7 +120,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
         >
           slug:
         </span>
@@ -136,7 +136,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-center py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
         >
           date:
         </span>
@@ -152,7 +152,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
         >
           description:
         </span>
@@ -170,7 +170,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
       <div className="flex items-start py-1">
         <span
           className="shrink-0 w-24"
-          style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+          style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
         >
           tags:
         </span>
@@ -180,8 +180,8 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
               key={tag}
               className="px-1.5 py-0.5 text-xs inline-flex items-center gap-1"
               style={{
-                background: "var(--color-background-secondary, oklch(0.205 0.005 60))",
-                color: "var(--color-text-primary, oklch(0.88 0.005 90))",
+                background: "var(--color-background-secondary, oklch(0.205 0 0))",
+                color: "var(--color-text-primary, oklch(0.88 0 0))",
                 borderRadius: "var(--border-radius-sm, 4px)",
               }}
             >
@@ -189,7 +189,7 @@ export default function FrontmatterEditor({ frontmatter, onChange, slug, onSlugC
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                style={{ color: "var(--color-text-secondary, oklch(0.6 0.005 90))" }}
+                style={{ color: "var(--color-text-secondary, oklch(0.6 0 0))" }}
                 className="hover:text-[var(--color-text-primary,oklch(0.88_0.005_90))]"
               >
                 <X className="w-3 h-3" />
